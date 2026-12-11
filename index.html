@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1b5e20">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="امین پرویز بلنگ">
+    <title>امین پرویز اینڈ سنز - آف لائن و آن لائن بلنگ ایپ</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #eef2f5;
+            margin: 0;
+            padding: 8px;
+            color: #222;
+            text-align: right;
+            line-height: 1.5;
+        }
+        .app-container {
+            max-width: 650px;
+            margin: 0 auto 30px auto;
+            background: #ffffff;
+            padding: 14px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+        }
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: #fff;
+            padding: 12px 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+        .header h1 { margin: 0; font-size: 23px; }
+        .header p { margin: 3px 0; font-size: 13px; opacity: 0.95; }
+        .status-pill {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            background: rgba(255,255,255,0.22);
+        }
+
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 14px;
+            position: sticky;
+            top: 4px;
+            z-index: 50;
+            background: #fff;
+            padding: 5px 0;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .tab-btn {
+            padding: 9px 4px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+        .tab-btn.active {
+            background: #1b5e20;
+            color: #fff;
+            border-color: #1b5e20;
+            box-shadow: 0 2px 6px rgba(27,94,32,0.3);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #1b5e20;
+            margin: 14px 0 8px 0;
+            border-right: 4px solid #27ae60;
+            padding-right: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .form-group { margin-bottom: 10px; position: relative; }
+        label { display: block; margin-bottom: 4px; font-weight: bold; font-size: 13px; color: #334155; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            text-align: right;
+            font-family: inherit;
+            background: #fff;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #27ae60;
+            box-shadow: 0 0 0 2px rgba(39,174,96,0.15);
+        }
+
+        .autocomplete-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border: 1px solid #27ae60;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+            display: none;
+        }
+        .autocomplete-item {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+        .autocomplete-item:hover { background: #f0fdf4; }
+        .bal-badge-red { color: #b91c1c; font-weight: bold; font-size: 12px; }
+        .bal-badge-green { color: #15803d; font-weight: bold; font-size: 12px; }
+
+        .cust-info-card {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            display: none;
+        }
+        .cust-info-card.new-cust { background: #eff6ff; border-color: #93c5fd; }
+        .cust-info-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+        .sub-calc-box {
+            background: #f8fafc;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 10px;
+        }
+        .sub-calc-title { font-size: 13px; font-weight: bold; color: #1b5e20; margin-bottom: 6px; }
+        .grid-2 { display: flex; gap: 8px; }
+        .grid-2 > div { flex: 1; }
+
+        .btn {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 6px;
+            text-align: center;
+            font-family: inherit;
+        }
+        .btn-sm { width: auto; padding: 5px 10px; font-size: 12px; margin: 0; border-radius: 6px; }
+        .btn-add { background-color: #0284c7; color: white; }
+        .btn-save { background-color: #1b5e20; color: white; font-size: 16px; }
+        .btn-img { background-color: #ea580c; color: white; }
+        .btn-print { background-color: #7c3aed; color: white; }
+        .btn-wa { background-color: #16a34a; color: white; }
+        .btn-secondary { background-color: #475569; color: white; }
+        .btn-danger { background-color: #dc2626; color: white; }
+        .btn-outline { background: #fff; border: 1px solid #1b5e20; color: #1b5e20; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+        th, td { border: 1px solid #e2e8f0; padding: 7px 5px; text-align: center; }
+        th { background-color: #f1f5f9; font-weight: bold; color: #1e293b; }
+        .btn-del { background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+
+        .total-box {
+            text-align: right;
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.9;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+        .total-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding: 2px 0; }
+        .total-row.final {
+            font-size: 17px;
+            font-weight: bold;
+            border-bottom: none;
+            border-top: 2px solid #cbd5e1;
+            margin-top: 6px;
+            padding-top: 6px;
+        }
+
+        .summary-banner { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .stat-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px; border-radius: 8px; text-align: center; }
+        .stat-box.red { background: #fef2f2; border-color: #fecaca; }
+        .stat-val { font-size: 18px; font-weight: bold; color: #1b5e20; }
+        .stat-box.red .stat-val { color: #b91c1c; }
+        .stat-lbl { font-size: 12px; color: #475569; }
+
+        .list-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            background: #fff;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+        .list-card-header { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 15px; margin-bottom: 4px; }
+        .list-card-meta { font-size: 12px; color: #64748b; margin-bottom: 8px; }
+        .card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 10px;
+        }
+        .modal-box {
+            background: #fff;
+            width: 100%;
+            max-width: 540px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 12px;
+            padding: 15px;
+        }
+        .modal-close {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-weight: bold;
+            float: left;
+        }
+
+        .saved-banner {
+            background: #dcfce7;
+            border: 2px solid #16a34a;
+            color: #14532d;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .checkbox-row input { width: 20px; height: 20px; margin: 0; }
+
+        .guide-box { background: #fffbeb; border: 1px solid #fde68a; padding: 10px; border-radius: 8px; font-size: 12px; margin-top: 8px; }
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 11px;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+            white-space: pre;
+            margin: 6px 0;
+        }
+
+        #invoice-template { width: 520px; background: #ffffff; padding: 20px; display: none; position: absolute; left: -9999px; }
+        .img-header { background: #1b5e20; color: white; text-align: center; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+        .img-header h2 { margin: 0; font-size: 26px; }
+        .img-header p { margin: 3px 0; font-size: 14px; }
+        .img-meta-box {
+            background: #f8f9fa; border-right: 5px solid #1b5e20; padding: 10px;
+            border-radius: 4px; margin-bottom: 12px; font-size: 14px; font-weight: bold;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+        }
+        .img-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+        .img-table th { background-color: #1b5e20; color: white; padding: 8px; font-size: 13px; }
+        .img-table td { border: 1px solid #dcdde1; padding: 8px; font-size: 13px; font-weight: bold; }
+        .img-total-box { border: 2px solid #1b5e20; border-radius: 8px; padding: 12px; font-size: 14px; line-height: 1.8; font-weight: bold; }
+        .img-total-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #ddd; padding: 3px 0; }
+        .img-final-balance { display: flex; justify-content: space-between; font-size: 19px; color: #b71c1c; margin-top: 6px; padding-top: 6px; border-top: 2px double #1b5e20; }
+        .img-footer { text-align: center; margin-top: 18px; font-size: 13px; font-weight: bold; color: #1b5e20; }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .app-container { box-shadow: none; max-width: 100%; padding: 0; }
+            .nav-tabs, .no-print, .btn, .sub-calc-box, .cust-info-card, .autocomplete-list { display: none !important; }
+            .tab-content { display: none !important; }
+            #tab-bill { display: block !important; }
+            input { border: none; padding: 2px; font-weight: bold; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <h1>امین پرویز اینڈ سنز</h1>
+        <p>کمیشن ایجنٹ | نیو سبزی منڈی کراچی</p>
+        <p>📞 رابطہ: عبدالکریم (03101183806)</p>
+        <div class="status-pill" id="online-status">آف لائن موڈ تیار ہے ✓</div>
+    </div>
+
+    <div class="nav-tabs no-print">
+        <button class="tab-btn active" onclick="switchTab('bill', this)">📝 نیا بل</button>
+        <button class="tab-btn" onclick="switchTab('customers', this)">👥 گاہک کھاتہ</button>
+        <button class="tab-btn" onclick="switchTab('bills', this)">🧾 محفوظ بل</button>
+        <button class="tab-btn" onclick="switchTab('backup', this)">☁️ بیک اپ</button>
+    </div>
+
+    <!-- ==================== TAB 1: NEW BILL ==================== -->
+    <div id="tab-bill" class="tab-content active">
+        <div class="section-title">
+            <span>گاہک کی تفصیلات</span>
+            <span id="current-bill-no-badge" style="font-size:12px; background:#e2e8f0; padding:2px 8px; border-radius:6px; color:#334155;">نیا بل</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:8px;">
+            <div>
+                <label>تاریخ:</label>
+                <input type="date" id="bill-date">
+            </div>
+            <div>
+                <label>فون نمبر (اختیاری):</label>
+                <input type="tel" id="cust-phone" placeholder="03001234567">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>گاہک کا نام / کھاتہ نام (نام لکھیں یا لسٹ سے چنیں):</label>
+            <input type="text" id="cust-name" placeholder="گاہک یا دکان کا نام لکھیں..." autocomplete="off" oninput="onCustomerNameInput()" onfocus="onCustomerNameInput()">
+            <div id="cust-autocomplete" class="autocomplete-list"></div>
+        </div>
+
+        <div id="cust-info-card" class="cust-info-card">
+            <div class="cust-info-top">
+                <div>
+                    <strong id="card-cust-status">موجودہ گاہک</strong>
+                    <div id="card-cust-details" style="font-size:12px; color:#334155; margin-top:2px;"></div>
+                </div>
+                <button type="button" id="btn-view-khata" class="btn btn-sm btn-outline" onclick="openCurrentCustKhata()">📒 پورا کھاتہ دیکھیں</button>
+            </div>
+        </div>
+
+        <div class="section-title">بل میں مال شامل کریں</div>
+        <div class="form-group">
+            <label>آئٹم (سبزی) کا نام:</label>
+            <input type="text" id="item-name" placeholder="سبزی کا نام لکھیں" list="mandi-items">
+            <datalist id="mandi-items"></datalist>
+        </div>
+
+        <div class="sub-calc-box">
+            <div class="sub-calc-title">آپشن ۱: کلوگرام کا حساب (وزن کے مطابق)</div>
+            <div class="grid-2">
+                <div>
+                    <label>ریٹ (فی کلو):</label>
+                    <input type="number" id="item-rate" placeholder="0" step="0.01">
+                </div>
+                <div>
+                    <label>وزن (کلو):</label>
+                    <input type="number" id="item-quantity" placeholder="0.00" step="0.01">
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-calc-box">
+            <div class="sub-calc-title">آپشن ۲: نَگ کا حساب (تعداد کے مطابق)</div>
+            <div class="grid-2">
+                <div>
+                    <label>ریٹ (فی نَگ):</label>
+                    <input type="number" id="item-nag-rate" placeholder="0" step="0.01">
+                </div>
+                <div>
+                    <label>تعداد (نَگ):</label>
+                    <input type="number" id="item-nag-qty" placeholder="0" step="1">
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-add" onclick="addItem()">＋ بل میں آئٹم شامل کریں</button>
+
+        <div class="section-title">موجودہ بل کے آئٹم</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="text-align: right;">آئٹم</th>
+                    <th>ریٹ</th>
+                    <th>وزن</th>
+                    <th>نَگ</th>
+                    <th>رقم</th>
+                    <th class="no-print">حذف</th>
+                </tr>
+            </thead>
+            <tbody id="items-tbody">
+                <tr><td colspan="6" style="color: #888;">بل میں کوئی آئٹم شامل نہیں ہے</td></tr>
+            </tbody>
+        </table>
+
+        <div class="section-title">کھاتہ اور وصولی</div>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>پچھلا بقایا (کھاتہ سے):</label>
+                <input type="number" id="prev-balance-input" placeholder="0" oninput="calculateGrandTotal()">
+            </div>
+            <div class="form-group">
+                <label style="color: #15803d;">آج کی وصولی / نقد رقم (روپے):</label>
+                <input type="number" id="received-amount" placeholder="0" oninput="calculateGrandTotal()">
+            </div>
+        </div>
+
+        <div class="total-box">
+            <div class="total-row" style="color:#1b5e20; font-weight:bold;"><span>کل مال کی رقم (آج کا بل):</span><span><span id="items-total-display">0</span> روپے</span></div>
+            <div class="total-row"><span>پچھلا بقایا (سابقہ کھاتہ):</span><span>+<strong id="prev-bal-display">0</strong> روپے</span></div>
+            <div class="total-row" style="font-weight:bold;"><span>کل واجب الادا رقم:</span><span><span id="grand-total-display">0</span> روپے</span></div>
+            <div class="total-row" style="color: #15803d;"><span>آج کی وصول شدہ رقم:</span><span>-<strong id="received-display">0</strong> روپے</span></div>
+            <div class="total-row final">
+                <span>نیا باقی بیلنس (ٹوٹل بقایا):</span>
+                <span id="balance-display" style="color: #b91c1c;">0</span>
+            </div>
+        </div>
+
+        <div id="saved-banner" class="saved-banner"></div>
+
+        <div class="section-title no-print">بل محفوظ کریں یا شیئر کریں</div>
+        <button id="btn-save-bill" class="btn btn-save" onclick="saveCurrentBill()">💾 بل محفوظ کریں (کھاتہ اپڈیٹ)</button>
+        <div class="grid-2">
+            <button class="btn btn-img" onclick="generateImage()">🖼️ بل تصویر</button>
+            <button class="btn btn-wa" onclick="shareWhatsApp()">📊 WhatsApp</button>
+        </div>
+        <div class="grid-2">
+            <button class="btn btn-print" onclick="window.print()">🖨️ پرنٹ</button>
+            <button class="btn btn-secondary" onclick="resetBillForm()">🔄 نیا بل بنائیں</button>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 2: CUSTOMERS KHATA ==================== -->
+    <div id="tab-customers" class="tab-content">
+        <div class="summary-banner">
+            <div class="stat-box">
+                <div class="stat-val" id="stat-total-customers">0</div>
+                <div class="stat-lbl">کل محفوظ گاہک</div>
+            </div>
+            <div class="stat-box red">
+                <div class="stat-val" id="stat-total-udhaar">0</div>
+                <div class="stat-lbl">کل مارکیٹ بقایا (روپے)</div>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+            <input type="text" id="search-cust" placeholder="🔍 گاہک کا نام یا فون تلاش کریں..." oninput="renderCustomersList()">
+            <button class="btn btn-save btn-sm" style="white-space:nowrap;" onclick="openAddCustomerModal()">＋ نیا گاہک</button>
+        </div>
+
+        <div id="customers-list"></div>
+    </div>
+
+    <!-- ==================== TAB 3: SAVED BILLS ==================== -->
+    <div id="tab-bills" class="tab-content">
+        <div class="summary-banner">
+            <div class="stat-box">
+                <div class="stat-val" id="stat-total-bills">0</div>
+                <div class="stat-lbl">کل محفوظ بل</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val" id="stat-today-sales">0</div>
+                <div class="stat-lbl">آج کی کل فروخت (روپے)</div>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+            <input type="text" id="search-bills" placeholder="🔍 گاہک نام یا بل نمبر..." oninput="renderBillsList()">
+            <input type="date" id="filter-bill-date" onchange="renderBillsList()">
+        </div>
+        <button class="btn btn-sm btn-secondary" style="margin-bottom:10px;" onclick="document.getElementById('filter-bill-date').value=''; document.getElementById('search-bills').value=''; renderBillsList();">تمام بل دکھائیں</button>
+
+        <div id="bills-list"></div>
+    </div>
+
+    <!-- ==================== TAB 4: ONLINE BACKUP & PROTECTION ==================== -->
+    <div id="tab-backup" class="tab-content">
+        <div class="section-title">ڈیٹا حفاظت اور بیک اپ کی صورتحال</div>
+        <div class="total-box" style="margin-top:0;">
+            <div class="total-row"><span>محفوظ گاہک:</span><strong id="bk-cust-count">0</strong></div>
+            <div class="total-row"><span>محفوظ بل:</span><strong id="bk-bill-count">0</strong></div>
+            <div class="total-row"><span>ڈبل لوکل میموری (حفاظت):</span><strong style="color:#15803d;">فعال (2 جگہ محفوظ) ✓</strong></div>
+            <div class="total-row"><span>آف لائن ایپ کیش (PWA):</span><strong id="bk-pwa-status">چیک ہو رہا ہے...</strong></div>
+            <div class="total-row"><span>آخری فائل بیک اپ:</span><strong id="bk-last-file">کبھی نہیں</strong></div>
+            <div class="total-row"><span>آخری آن لائن بیک اپ:</span><strong id="bk-last-cloud">کبھی نہیں</strong></div>
+            <div class="total-row"><span>آٹو سنک صورتحال:</span><strong id="bk-pending-sync">مکمل ✓</strong></div>
+        </div>
+
+        <div class="section-title">طریقہ 1: بیک اپ فائل (Google Drive / WhatsApp)</div>
+        <p style="font-size:12px; color:#475569; margin:4px 0 8px 0;">
+            فوری بیک اپ فائل بنائیں اور اپنے WhatsApp (اپنے نمبر) یا Google Drive پر محفوظ کریں۔
+        </p>
+        <div class="grid-2">
+            <button class="btn btn-save" onclick="exportBackupFile()">⬇️ بیک اپ ڈاؤن لوڈ</button>
+            <button class="btn btn-wa" onclick="shareBackupFile()">📤 Drive / WhatsApp شیئر</button>
+        </div>
+
+        <div class="form-group" style="margin-top:12px;">
+            <label>پرانی بیک اپ فائل واپس لوڈ کریں (Restore JSON):</label>
+            <input type="file" id="restore-file-input" accept=".json" onchange="importBackupFile(event)">
+        </div>
+
+        <div class="section-title">طریقہ 2: آٹو آن لائن کلاؤڈ بیک اپ (خودکار)</div>
+        <p style="font-size:12px; color:#475569; margin:4px 0 8px 0;">
+            اپنا ذاتی <strong>Google Apps Script URL</strong> نیچے لگائیں۔ اس کے بعد ہر بل محفوظ کرنے پر آن لائن بیک اپ <strong>خود بخود</strong> اپ لوڈ ہو جائے گا!
+        </p>
+        <div class="checkbox-row">
+            <input type="checkbox" id="auto-cloud-sync" onchange="saveCloudSettings()">
+            <label for="auto-cloud-sync" style="margin:0; cursor:pointer;">⚡ آٹو آن لائن بیک اپ آن رکھیں (ہر بل پر خود اپ لوڈ ہو)</label>
+        </div>
+        <div class="form-group">
+            <label>کلاؤڈ کی قسم:</label>
+            <select id="cloud-type" onchange="saveCloudSettings()">
+                <option value="apps_script">Google Drive (Apps Script Web App - مفت)</option>
+                <option value="firebase">Firebase Realtime Database URL</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>آن لائن URL درج کریں:</label>
+            <input type="url" id="cloud-url" placeholder="https://script.google.com/macros/s/..../exec" oninput="saveCloudSettings()" style="direction:ltr; text-align:left;">
+        </div>
+        <div class="grid-2">
+            <button class="btn btn-add" onclick="uploadToCloud(false)">☁️ ابھی آن لائن محفوظ کریں</button>
+            <button class="btn btn-print" onclick="restoreFromCloud()">☁️ آن لائن سے واپس لائیں</button>
+        </div>
+        <div id="cloud-msg" style="font-size:13px; font-weight:bold; margin-top:8px; text-align:center;"></div>
+
+        <div class="guide-box">
+            <strong>📖 مفت Google Drive آٹو بیک اپ بنانے کا آسان 3 منٹ طریقہ:</strong>
+            <ol style="padding-right:18px; margin:6px 0;">
+                <li>اپنے Gmail سے <span style="direction:ltr; display:inline-block;">script.google.com</span> کھولیں اور <b>New Project</b> بنائیں۔</li>
+                <li>نیچے دیا گیا کوڈ پیسٹ کر کے Save کریں:</li>
+            </ol>
+            <div class="code-block">function doPost(e) {
+  var name = "AminParvez_Backup.json";
+  var files = DriveApp.getFilesByName(name);
+  if (files.hasNext()) {
+    files.next().setContent(e.postData.contents);
+  } else {
+    DriveApp.createFile(name, e.postData.contents, MimeType.PLAIN_TEXT);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+}
+function doGet() {
+  var files = DriveApp.getFilesByName("AminParvez_Backup.json");
+  if (!files.hasNext()) return ContentService.createTextOutput("{}").setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput(files.next().getBlob().getDataAsString()).setMimeType(ContentService.MimeType.JSON);
+}</div>
+            <ol start="3" style="padding-right:18px; margin:6px 0;">
+                <li>اوپر <b>Deploy &gt; New Deployment &gt; Web App</b> چنیں۔</li>
+                <li><b>Who has access:</b> میں <b>Anyone</b> منتخب کر کے Deploy کریں اور ملنے والا URL اوپر خانے میں پیسٹ کر دیں!</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MODAL ==================== -->
+<div id="app-modal" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">✕ بند کریں</button>
+        <div id="modal-body" style="clear:both; padding-top:8px;"></div>
+    </div>
+</div>
+
+<!-- ==================== HIDDEN IMAGE TEMPLATE ==================== -->
+<div id="invoice-template">
+    <div class="img-header">
+        <h2>امین پرویز اینڈ سنز</h2>
+        <p>کمیشن ایجنٹ - نیو سبزی منڈی کراچی</p>
+        <p>📞 عبدالکریم (03101183806)</p>
+    </div>
+    <div class="img-meta-box">
+        <div>نام گاہک: <span id="img-cust-name"></span></div>
+        <div>بل نمبر: <span id="img-bill-no"></span></div>
+        <div>تاریخ: <span id="img-date"></span></div>
+    </div>
+    <table class="img-table">
+        <thead>
+            <tr>
+                <th style="text-align: right;">آئٹم نام</th>
+                <th>ریٹ</th>
+                <th>وزن (کلو)</th>
+                <th>تعداد (نَگ)</th>
+                <th>ٹوٹل رقم</th>
+            </tr>
+        </thead>
+        <tbody id="img-tbody"></tbody>
+    </table>
+    <div class="img-total-box">
+        <div class="img-total-row" style="color:#1b5e20;"><span>کل مال کی رقم (آج کا بل):</span><span><span id="img-items-total"></span> روپے</span></div>
+        <div class="img-total-row"><span>پچھلا بقایا:</span><span>+<span id="img-prev-bal"></span> روپے</span></div>
+        <div class="img-total-row"><span>کل واجب الادا رقم:</span><span><span id="img-net-total"></span> روپے</span></div>
+        <div class="img-total-row" style="color: #15803d;"><span>آج کی وصول شدہ رقم:</span><span>-<span id="img-received-amount"></span> روپے</span></div>
+        <div class="img-final-balance"><span>نیا باقی بیلنس (ٹوٹل):</span><span><span id="img-balance-total"></span> روپے</span></div>
+    </div>
+    <div class="img-footer">خریداری کا شکریہ! | امین پرویز اینڈ سنز</div>
+</div>
+
+<script>
+    // ==================== PWA MANIFEST & SERVICE WORKER ====================
+    (function setupPWA() {
+        try {
+            if (location.protocol.startsWith("http")) {
+                const manifest = {
+                    name: "امین پرویز اینڈ سنز - بلنگ و کھاتہ",
+                    short_name: "امین پرویز بلنگ",
+                    start_url: "./index.html",
+                    display: "standalone",
+                    background_color: "#eef2f5",
+                    theme_color: "#1b5e20",
+                    dir: "rtl",
+                    lang: "ur"
+                };
+                const link = document.createElement("link");
+                link.rel = "manifest";
+                link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+                document.head.appendChild(link);
+            }
+        } catch (e) {}
+    })();
+
+    let swActive = false;
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("./sw.js")
+            .then(() => { swActive = true; updatePWAStatus(); })
+            .catch(() => { swActive = false; updatePWAStatus(); });
+    }
+
+    function updatePWAStatus() {
+        let el = document.getElementById("bk-pwa-status");
+        if (!el) return;
+        if (!location.protocol.startsWith("http")) {
+            el.innerText = "لوکل فائل (ہمیشہ آف لائن چلے گی) ✓";
+            el.style.color = "#15803d";
+        } else if (swActive || navigator.serviceWorker.controller) {
+            el.innerText = "فعال (بغیر انٹرنیٹ بھی کھلے گی) ✓";
+            el.style.color = "#15803d";
+        } else {
+            el.innerText = "sw.js فائل ساتھ رکھیں";
+            el.style.color = "#ea580c";
+        }
+    }
+
+    // ==================== DUAL STORAGE (LocalStorage + IndexedDB + Persist) ====================
+    const STORAGE_KEY = "amin_parvez_mandi_db_v1";
+    const IDB_NAME = "AminParvezMandiDB";
+    const IDB_STORE = "appState";
+    const DEFAULT_ITEMS = ["آلو","پیاز","ٹماٹر","کھیرا","گاجر","شلجم","لوکی","توری","ٹینڈا","بینگن","گول لوکی","پھول گوبھی","بند گوبھی","ہری مرچ","بھنڈی","کریلا","مٹر","ادرک","لہسن","لیموں"];
+
+    function defaultDB() {
+        return {
+            version: 1,
+            updatedAt: 0,
+            nextBillNo: 1001,
+            settings: {
+                cloudType: "apps_script",
+                cloudUrl: "",
+                autoCloudSync: true,
+                pendingCloudSync: false,
+                lastCloudBackup: null,
+                lastFileBackup: null
+            },
+            customItems: [...DEFAULT_ITEMS],
+            customers: [],
+            bills: [],
+            payments: []
+        };
+    }
+
+    function normalizeDB(parsed) {
+        let def = defaultDB();
+        return {
+            version: 1,
+            updatedAt: parsed.updatedAt || 0,
+            nextBillNo: parsed.nextBillNo || 1001,
+            settings: { ...def.settings, ...(parsed.settings || {}) },
+            customItems: parsed.customItems || [...DEFAULT_ITEMS],
+            customers: parsed.customers || [],
+            bills: parsed.bills || [],
+            payments: parsed.payments || []
+        };
+    }
+
+    function loadDB() {
+        try {
+            let raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) return normalizeDB(JSON.parse(raw));
+        } catch (e) { console.error(e); }
+        return defaultDB();
+    }
+
+    function openIDB() {
+        return new Promise((resolve, reject) => {
+            if (!window.indexedDB) return reject("No IDB");
+            let req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+                if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+                    req.result.createObjectStore(IDB_STORE);
+                }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function saveToIDB(data) {
+        try {
+            let idb = await openIDB();
+            let tx = idb.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).put(data, "main");
+        } catch (e) {}
+    }
+
+    async function recoverFromIDBIfNeeded() {
+        try {
+            let idb = await openIDB();
+            let tx = idb.transaction(IDB_STORE, "readonly");
+            let req = tx.objectStore(IDB_STORE).get("main");
+            req.onsuccess = () => {
+                let idbData = req.result;
+                if (!idbData) {
+                    if (db.bills.length > 0 || db.customers.length > 0) saveToIDB(db);
+                    return;
+                }
+                let norm = normalizeDB(idbData);
+                let localEmpty = db.bills.length === 0 && db.customers.length === 0;
+                let idbHasData = norm.bills.length > 0 || norm.customers.length > 0;
+                if ((localEmpty && idbHasData) || (norm.updatedAt > (db.updatedAt || 0) && norm.bills.length >= db.bills.length)) {
+                    db = norm;
+                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+                    refreshItemDatalist();
+                    loadCloudSettingsUI();
+                    renderBackupStats();
+                    updateOnlineStatus();
+                }
+            };
+        } catch (e) {}
+    }
+
+    let db = loadDB();
+    let currentBillItems = [];
+    let currentItemsTotal = 0;
+    let currentSavedBillId = null;
+    let currentSavedBillNo = null;
+    let selectedCustomerId = null;
+    let autoSyncTimer = null;
+
+    function saveDB(triggerCloud = false) {
+        db.updatedAt = Date.now();
+        if (triggerCloud && db.settings.cloudUrl && db.settings.autoCloudSync) {
+            db.settings.pendingCloudSync = true;
+        }
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        } catch (e) {
+            alert("فون میموری بھر گئی ہے! براہ کرم بیک اپ فائل ڈاؤن لوڈ کریں۔");
+        }
+        saveToIDB(db);
+        if (triggerCloud && db.settings.cloudUrl && db.settings.autoCloudSync) {
+            scheduleAutoCloudSync();
+        }
+    }
+
+    function scheduleAutoCloudSync() {
+        clearTimeout(autoSyncTimer);
+        autoSyncTimer = setTimeout(() => {
+            if (navigator.onLine && db.settings.pendingCloudSync && db.settings.cloudUrl) {
+                uploadToCloud(true);
+            }
+        }, 1200);
+    }
+
+    function round2(num) { return Math.round((Number(num || 0) + Number.EPSILON) * 100) / 100; }
+    function fmt(num) { return round2(num).toLocaleString('en-PK'); }
+    function todayISO() {
+        let d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0');
+    }
+    function formatDateUrdu(isoDate) {
+        if (!isoDate) return "";
+        let p = isoDate.split("-");
+        return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : isoDate;
+    }
+    function escapeHtml(str) {
+        return String(str || "").replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    // ==================== INIT & SAFETY HOOKS ====================
+    window.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("bill-date").value = todayISO();
+        refreshItemDatalist();
+        loadCloudSettingsUI();
+        updateOnlineStatus();
+        updatePWAStatus();
+        recoverFromIDBIfNeeded();
+
+        // Request persistent browser storage so Android doesn't wipe data
+        if (navigator.storage && navigator.storage.persist) {
+            navigator.storage.persist().catch(() => {});
+        }
+
+        window.addEventListener("online", () => {
+            updateOnlineStatus();
+            if (db.settings.pendingCloudSync && db.settings.cloudUrl && db.settings.autoCloudSync) {
+                uploadToCloud(true);
+            }
+        });
+        window.addEventListener("offline", updateOnlineStatus);
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest("#cust-name") && !e.target.closest("#cust-autocomplete")) {
+                document.getElementById("cust-autocomplete").style.display = "none";
+            }
+        });
+
+        // Warn if closing with unsaved items in the form
+        window.addEventListener("beforeunload", (e) => {
+            if (currentBillItems.length > 0 && !currentSavedBillId) {
+                e.preventDefault();
+                e.returnValue = "";
+            }
+        });
+
+        if (navigator.onLine && db.settings.pendingCloudSync && db.settings.cloudUrl && db.settings.autoCloudSync) {
+            uploadToCloud(true);
+        }
+    });
+
+    function updateOnlineStatus(customText = null) {
+        let el = document.getElementById("online-status");
+        if (customText) { el.innerText = customText; return; }
+        if (navigator.onLine) {
+            if (db.settings.cloudUrl && db.settings.pendingCloudSync) {
+                el.innerText = "آن لائن | بیک اپ اپ لوڈ کا منتظر ⏳";
+            } else if (db.settings.cloudUrl) {
+                el.innerText = "آن لائن | آف لائن و کلاؤڈ بیک اپ محفوظ ✓";
+            } else {
+                el.innerText = "آن لائن | موبائل میں محفوظ (کلاؤڈ URL لگائیں)";
+            }
+        } else {
+            el.innerText = db.settings.pendingCloudSync
+                ? "آف لائن موڈ ✓ (انٹرنیٹ پر کلاؤڈ بیک اپ خود ہوگا)"
+                : "آف لائن موڈ (موبائل میں 100% محفوظ) ✓";
+        }
+    }
+
+    function switchTab(tabName, btn) {
+        document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+        document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+        document.getElementById("tab-" + tabName).classList.add("active");
+        if (btn) btn.classList.add("active");
+        if (tabName === "customers") renderCustomersList();
+        if (tabName === "bills") renderBillsList();
+        if (tabName === "backup") { renderBackupStats(); updatePWAStatus(); }
+    }
+
+    function refreshItemDatalist() {
+        let dl = document.getElementById("mandi-items");
+        let unique = Array.from(new Set([...DEFAULT_ITEMS, ...(db.customItems || [])]));
+        dl.innerHTML = unique.map(item => `<option value="${escapeHtml(item)}">`).join("");
+    }
+
+    // ==================== CUSTOMER KHATA ====================
+    function getCustomerBalance(customerId) {
+        let cust = db.customers.find(c => c.id === customerId);
+        if (!cust) return 0;
+        let bal = Number(cust.openingBalance || 0);
+        for (let b of db.bills) {
+            if (b.customerId === customerId) bal += Number(b.todayNet || 0) - Number(b.received || 0);
+        }
+        for (let p of db.payments) {
+            if (p.customerId === customerId) bal -= Number(p.amount || 0);
+        }
+        return round2(bal);
+    }
+
+    function getCustomerStats(customerId) {
+        let bills = db.bills.filter(b => b.customerId === customerId);
+        let lastDate = bills.length ? bills[bills.length - 1].date : null;
+        return { balance: getCustomerBalance(customerId), billCount: bills.length, lastDate };
+    }
+
+    function findCustomerByName(name) {
+        let clean = name.trim().toLowerCase();
+        return clean ? (db.customers.find(c => c.name.trim().toLowerCase() === clean) || null) : null;
+    }
+
+    function onCustomerNameInput() {
+        let input = document.getElementById("cust-name").value;
+        let q = input.trim().toLowerCase();
+        let listEl = document.getElementById("cust-autocomplete");
+
+        let matches = db.customers.filter(c => !q || c.name.toLowerCase().includes(q) || (c.phone && c.phone.includes(q)));
+        if (matches.length > 0 && document.activeElement === document.getElementById("cust-name")) {
+            listEl.innerHTML = matches.slice(0, 15).map(c => {
+                let bal = getCustomerBalance(c.id);
+                let balText = bal > 0 ? `<span class="bal-badge-red">بقایا: ${fmt(bal)}</span>` :
+                              bal < 0 ? `<span class="bal-badge-green">جمع: ${fmt(Math.abs(bal))}</span>` :
+                              `<span style="color:#64748b; font-size:12px;">حساب صاف (0)</span>`;
+                return `<div class="autocomplete-item" onclick="selectCustomerForBill('${c.id}')">
+                    <span><strong>${escapeHtml(c.name)}</strong> ${c.phone ? `<small style="color:#64748b">(${escapeHtml(c.phone)})</small>` : ''}</span>
+                    ${balText}
+                </div>`;
+            }).join("");
+            listEl.style.display = "block";
+        } else {
+            listEl.style.display = "none";
+        }
+
+        let exact = findCustomerByName(input);
+        let card = document.getElementById("cust-info-card");
+        if (exact) {
+            selectedCustomerId = exact.id;
+            let st = getCustomerStats(exact.id);
+            document.getElementById("cust-phone").value = exact.phone || "";
+            if (!currentSavedBillId) document.getElementById("prev-balance-input").value = st.balance;
+            card.className = "cust-info-card";
+            card.style.display = "block";
+            document.getElementById("card-cust-status").innerHTML = `✅ محفوظ گاہک: ${escapeHtml(exact.name)}`;
+            document.getElementById("card-cust-details").innerHTML =
+                `موجودہ بقایا: <strong style="color:${st.balance>0?'#b91c1c':'#15803d'}">${fmt(st.balance)} روپے</strong> | کل بل: <strong>${st.billCount}</strong>` +
+                (st.lastDate ? ` | آخری بل: ${formatDateUrdu(st.lastDate)}` : "");
+            document.getElementById("btn-view-khata").style.display = "inline-block";
+        } else if (input.trim() !== "") {
+            selectedCustomerId = null;
+            if (!currentSavedBillId) document.getElementById("prev-balance-input").value = "";
+            card.className = "cust-info-card new-cust";
+            card.style.display = "block";
+            document.getElementById("card-cust-status").innerText = "✨ نیا گاہک";
+            document.getElementById("card-cust-details").innerText = "بل محفوظ کرنے پر اس گاہک کا کھاتہ خودکار بن جائے گا۔";
+            document.getElementById("btn-view-khata").style.display = "none";
+        } else {
+            selectedCustomerId = null;
+            card.style.display = "none";
+            if (!currentSavedBillId) document.getElementById("prev-balance-input").value = "";
+        }
+        calculateGrandTotal();
+    }
+
+    function selectCustomerForBill(custId) {
+        let cust = db.customers.find(c => c.id === custId);
+        if (!cust) return;
+        document.getElementById("cust-name").value = cust.name;
+        document.getElementById("cust-autocomplete").style.display = "none";
+        onCustomerNameInput();
+    }
+
+    function openCurrentCustKhata() { if (selectedCustomerId) openCustomerKhataModal(selectedCustomerId); }
+
+    // ==================== BILL ITEMS ====================
+    function addItem() {
+        let name = document.getElementById("item-name").value.trim();
+        let rKilo = parseFloat(document.getElementById("item-rate").value) || 0;
+        let qKilo = parseFloat(document.getElementById("item-quantity").value) || 0;
+        let rNag = parseFloat(document.getElementById("item-nag-rate").value) || 0;
+        let qNag = parseFloat(document.getElementById("item-nag-qty").value) || 0;
+
+        if (!name) { alert("براہِ کرم آئٹم (سبزی) کا نام لکھیں!"); return; }
+
+        let finalRate = 0, finalKilo = "-", finalNag = "-", total = 0;
+        if (rKilo > 0 && qKilo > 0) {
+            total = round2(rKilo * qKilo);
+            finalRate = rKilo;
+            finalKilo = qKilo + " کلو";
+        } else if (rNag > 0 && qNag > 0) {
+            total = round2(rNag * qNag);
+            finalRate = rNag;
+            finalNag = qNag + " نَگ";
+        } else {
+            alert("براہِ کرم کلو یا نَگ میں سے کسی ایک کا مکمل ریٹ اور مقدار لکھیں!");
+            return;
+        }
+
+        if (!DEFAULT_ITEMS.includes(name) && !db.customItems.includes(name)) {
+            db.customItems.push(name);
+            saveDB(false);
+            refreshItemDatalist();
+        }
+
+        currentBillItems.push({ name, rate: finalRate, kilo: finalKilo, nag: finalNag, total });
+        document.getElementById("item-name").value = "";
+        document.getElementById("item-rate").value = "";
+        document.getElementById("item-quantity").value = "";
+        document.getElementById("item-nag-rate").value = "";
+        document.getElementById("item-nag-qty").value = "";
+        document.getElementById("item-name").focus();
+
+        if (currentSavedBillId) {
+            document.getElementById("btn-save-bill").innerText = `💾 تبدیلیاں محفوظ کریں (بل #${currentSavedBillNo})`;
+        }
+        updateItemsTable();
+    }
+
+    function updateItemsTable() {
+        let tbody = document.getElementById("items-tbody");
+        currentItemsTotal = 0;
+        if (currentBillItems.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="color: #888;">بل میں کوئی آئٹم شامل نہیں ہے</td></tr>`;
+        } else {
+            tbody.innerHTML = currentBillItems.map((item, i) => {
+                currentItemsTotal = round2(currentItemsTotal + item.total);
+                return `<tr>
+                    <td style="text-align:right; font-weight:bold;">${escapeHtml(item.name)}</td>
+                    <td>${fmt(item.rate)}</td>
+                    <td>${escapeHtml(item.kilo)}</td>
+                    <td>${escapeHtml(item.nag)}</td>
+                    <td style="font-weight:bold;">${fmt(item.total)}</td>
+                    <td class="no-print"><button class="btn-del" onclick="deleteItem(${i})">❌</button></td>
+                </tr>`;
+            }).join("");
+        }
+        calculateGrandTotal();
+    }
+
+    function deleteItem(index) {
+        currentBillItems.splice(index, 1);
+        if (currentSavedBillId) {
+            document.getElementById("btn-save-bill").innerText = `💾 تبدیلیاں محفوظ کریں (بل #${currentSavedBillNo})`;
+        }
+        updateItemsTable();
+    }
+
+    function getBillNumbers() {
+        let prevBal = parseFloat(document.getElementById("prev-balance-input").value) || 0;
+        let received = parseFloat(document.getElementById("received-amount").value) || 0;
+        let todayNet = round2(currentItemsTotal);
+        let grandTotal = round2(todayNet + prevBal);
+        let newBalance = round2(grandTotal - received);
+        return { itemsTotal: currentItemsTotal, todayNet, prevBal, grandTotal, received, newBalance };
+    }
+
+    function calculateGrandTotal() {
+        let n = getBillNumbers();
+        document.getElementById("items-total-display").innerText = fmt(n.itemsTotal);
+        document.getElementById("prev-bal-display").innerText = fmt(n.prevBal);
+        document.getElementById("grand-total-display").innerText = fmt(n.grandTotal);
+        document.getElementById("received-display").innerText = fmt(n.received);
+        document.getElementById("balance-display").innerText = fmt(n.newBalance) + " روپے";
+    }
+
+    // ==================== SAVE BILL ====================
+    function saveCurrentBill() {
+        let custName = document.getElementById("cust-name").value.trim();
+        let custPhone = document.getElementById("cust-phone").value.trim();
+        let billDate = document.getElementById("bill-date").value || todayISO();
+
+        if (!custName) { alert("بل محفوظ کرنے کے لیے گاہک کا نام لکھیں!"); document.getElementById("cust-name").focus(); return; }
+
+        let n = getBillNumbers();
+        if (currentBillItems.length === 0 && n.received === 0) {
+            alert("بل میں کم از کم ایک آئٹم یا وصولی درج کریں!");
+            return;
+        }
+
+        let cust = findCustomerByName(custName);
+        if (!cust) {
+            cust = {
+                id: "cust_" + Date.now() + "_" + Math.floor(Math.random()*1000),
+                name: custName, phone: custPhone, openingBalance: n.prevBal, createdAt: new Date().toISOString()
+            };
+            db.customers.push(cust);
+        } else {
+            if (custPhone) cust.phone = custPhone;
+            if (!currentSavedBillId) {
+                let currentLiveBal = getCustomerBalance(cust.id);
+                let diff = round2(n.prevBal - currentLiveBal);
+                if (diff !== 0) cust.openingBalance = round2((cust.openingBalance || 0) + diff);
+            }
+        }
+        selectedCustomerId = cust.id;
+
+        if (currentSavedBillId) {
+            let idx = db.bills.findIndex(b => b.id === currentSavedBillId);
+            if (idx !== -1) {
+                db.bills[idx] = {
+                    ...db.bills[idx],
+                    customerId: cust.id, customerName: cust.name, date: billDate,
+                    items: JSON.parse(JSON.stringify(currentBillItems)),
+                    itemsTotal: n.itemsTotal, todayNet: n.todayNet,
+                    prevBalance: n.prevBal, grandTotal: n.grandTotal,
+                    received: n.received, newBalance: n.newBalance
+                };
+            }
+        } else {
+            currentSavedBillNo = db.nextBillNo++;
+            currentSavedBillId = "bill_" + Date.now() + "_" + Math.floor(Math.random()*1000);
+            db.bills.push({
+                id: currentSavedBillId, billNo: currentSavedBillNo,
+                customerId: cust.id, customerName: cust.name, date: billDate,
+                timestamp: new Date().toISOString(),
+                items: JSON.parse(JSON.stringify(currentBillItems)),
+                itemsTotal: n.itemsTotal, todayNet: n.todayNet,
+                prevBalance: n.prevBal, grandTotal: n.grandTotal,
+                received: n.received, newBalance: n.newBalance
+            });
+        }
+
+        saveDB(true);
+        updateOnlineStatus();
+
+        document.getElementById("current-bill-no-badge").innerText = "بل #" + currentSavedBillNo + " ✓";
+        document.getElementById("btn-save-bill").innerText = `✅ بل #${currentSavedBillNo} محفوظ ہو گیا`;
+        let banner = document.getElementById("saved-banner");
+        banner.style.display = "block";
+        banner.innerHTML = `✅ بل #${currentSavedBillNo} (${escapeHtml(cust.name)}) محفوظ ہو گیا! اب تصویر ڈاؤن لوڈ یا WhatsApp کر سکتے ہیں۔ نیا بل شروع کرنے کے لیے نیچے "نیا بل بنائیں" دبائیں۔`;
+
+        let st = getCustomerStats(cust.id);
+        let card = document.getElementById("cust-info-card");
+        card.className = "cust-info-card";
+        card.style.display = "block";
+        document.getElementById("card-cust-status").innerHTML = `✅ محفوظ گاہک: ${escapeHtml(cust.name)}`;
+        document.getElementById("card-cust-details").innerHTML = `اپڈیٹ شدہ کل بقایا: <strong style="color:${st.balance>0?'#b91c1c':'#15803d'}">${fmt(st.balance)} روپے</strong> | کل بل: <strong>${st.billCount}</strong>`;
+        document.getElementById("btn-view-khata").style.display = "inline-block";
+    }
+
+    function resetBillForm() {
+        currentBillItems = []; currentItemsTotal = 0;
+        currentSavedBillId = null; currentSavedBillNo = null; selectedCustomerId = null;
+        document.getElementById("bill-date").value = todayISO();
+        document.getElementById("cust-name").value = "";
+        document.getElementById("cust-phone").value = "";
+        document.getElementById("prev-balance-input").value = "";
+        document.getElementById("received-amount").value = "";
+        document.getElementById("cust-info-card").style.display = "none";
+        document.getElementById("saved-banner").style.display = "none";
+        document.getElementById("current-bill-no-badge").innerText = "نیا بل";
+        document.getElementById("btn-save-bill").innerText = "💾 بل محفوظ کریں (کھاتہ اپڈیٹ)";
+        updateItemsTable();
+    }
+
+    // ==================== IMAGE & WHATSAPP ====================
+    function generateImage(billObj = null) {
+        let data = billObj || buildCurrentBillSnapshot();
+        if (!data) return;
+
+        document.getElementById("img-cust-name").innerText = data.customerName;
+        document.getElementById("img-bill-no").innerText = data.billNo ? "#" + data.billNo : "عارضی";
+        document.getElementById("img-date").innerText = formatDateUrdu(data.date);
+
+        let imgTbody = document.getElementById("img-tbody");
+        imgTbody.innerHTML = data.items.length === 0
+            ? `<tr><td colspan="5">صرف کھاتہ / نقد انٹری</td></tr>`
+            : data.items.map(item => `<tr>
+                <td style="text-align: right;">${escapeHtml(item.name)}</td>
+                <td>${fmt(item.rate)}</td><td>${escapeHtml(item.kilo)}</td>
+                <td>${escapeHtml(item.nag)}</td><td>${fmt(item.total)}</td>
+            </tr>`).join("");
+
+        document.getElementById("img-items-total").innerText = fmt(data.todayNet);
+        document.getElementById("img-prev-bal").innerText = fmt(data.prevBalance);
+        document.getElementById("img-net-total").innerText = fmt(data.grandTotal);
+        document.getElementById("img-received-amount").innerText = fmt(data.received);
+        document.getElementById("img-balance-total").innerText = fmt(data.newBalance);
+
+        if (typeof html2canvas !== "undefined") {
+            let box = document.getElementById('invoice-template');
+            box.style.display = 'block';
+            setTimeout(() => {
+                html2canvas(box, { scale: 2 }).then(canvas => {
+                    downloadCanvasPNG(canvas, `بل_${data.customerName}_${data.billNo || data.date}.png`);
+                    box.style.display = 'none';
+                }).catch(() => { box.style.display = 'none'; generateCanvasOfflineFallback(data); });
+            }, 80);
+        } else {
+            generateCanvasOfflineFallback(data);
+        }
+    }
+
+    function downloadCanvasPNG(canvas, filename) {
+        let a = document.createElement('a');
+        a.download = filename;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+    }
+
+    function generateCanvasOfflineFallback(data) {
+        let rowH = 34, itemRows = Math.max(1, data.items.length), w = 600, h = 405 + itemRows * rowH;
+        let canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        let ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#1b5e20"; ctx.fillRect(20, 20, w - 40, 95);
+        ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
+        ctx.font = "bold 28px Arial"; ctx.fillText("امین پرویز اینڈ سنز", w / 2, 58);
+        ctx.font = "16px Arial"; ctx.fillText("کمیشن ایجنٹ - نیو سبزی منڈی کراچی | 03101183806", w / 2, 92);
+
+        ctx.fillStyle = "#f1f5f9"; ctx.fillRect(20, 128, w - 40, 45);
+        ctx.fillStyle = "#111"; ctx.font = "bold 16px Arial";
+        ctx.textAlign = "right"; ctx.fillText(`گاہک: ${data.customerName}`, w - 32, 156);
+        ctx.textAlign = "left"; ctx.fillText(`تاریخ: ${formatDateUrdu(data.date)}  |  بل #${data.billNo || '-'}`, 32, 156);
+
+        let y = 190;
+        ctx.fillStyle = "#1b5e20"; ctx.fillRect(20, y, w - 40, 34);
+        ctx.fillStyle = "#fff"; ctx.font = "bold 14px Arial";
+        ctx.textAlign = "right"; ctx.fillText("آئٹم", w - 30, y + 22);
+        ctx.textAlign = "center"; ctx.fillText("مقدار", w * 0.56, y + 22);
+        ctx.fillText("ریٹ", w * 0.34, y + 22);
+        ctx.textAlign = "left"; ctx.fillText("رقم", 30, y + 22);
+        y += 34;
+
+        ctx.font = "14px Arial";
+        if (data.items.length === 0) {
+            ctx.fillStyle = "#64748b"; ctx.textAlign = "center";
+            ctx.fillText("صرف کھاتہ / نقد انٹری", w / 2, y + 22);
+            y += rowH;
+        } else {
+            data.items.forEach((it, idx) => {
+                ctx.fillStyle = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
+                ctx.fillRect(20, y, w - 40, rowH);
+                ctx.strokeStyle = "#cbd5e1"; ctx.strokeRect(20, y, w - 40, rowH);
+                ctx.fillStyle = "#111";
+                let qtyStr = it.kilo !== "-" ? it.kilo : it.nag;
+                ctx.textAlign = "right"; ctx.fillText(it.name, w - 30, y + 22);
+                ctx.textAlign = "center"; ctx.fillText(qtyStr, w * 0.56, y + 22);
+                ctx.fillText(fmt(it.rate), w * 0.34, y + 22);
+                ctx.textAlign = "left"; ctx.fillText(fmt(it.total), 30, y + 22);
+                y += rowH;
+            });
+        }
+
+        y += 15;
+        ctx.strokeStyle = "#1b5e20"; ctx.lineWidth = 2; ctx.strokeRect(20, y, w - 40, 145);
+        let lines = [
+            ["کل مال کی رقم (آج کا بل):", `${fmt(data.todayNet)} روپے`, "#111"],
+            ["پچھلا بقایا:", `+${fmt(data.prevBalance)} روپے`, "#111"],
+            ["کل واجب الادا رقم:", `${fmt(data.grandTotal)} روپے`, "#1b5e20"],
+            ["آج کی وصولی:", `-${fmt(data.received)} روپے`, "#15803d"],
+            ["نیا باقی بیلنس:", `${fmt(data.newBalance)} روپے`, "#b91c1c"]
+        ];
+        ctx.font = "bold 15px Arial";
+        lines.forEach((ln, i) => {
+            let ly = y + 26 + i * 26;
+            ctx.fillStyle = ln[2];
+            ctx.textAlign = "right"; ctx.fillText(ln[0], w - 32, ly);
+            ctx.textAlign = "left"; ctx.fillText(ln[1], 32, ly);
+        });
+        downloadCanvasPNG(canvas, `بل_${data.customerName}_${data.billNo || data.date}.png`);
+    }
+
+    function buildCurrentBillSnapshot() {
+        let name = document.getElementById("cust-name").value.trim() || "عام گاہک";
+        let date = document.getElementById("bill-date").value || todayISO();
+        let n = getBillNumbers();
+        return {
+            billNo: currentSavedBillNo, customerName: name, date: date, items: currentBillItems,
+            itemsTotal: n.itemsTotal, todayNet: n.todayNet, prevBalance: n.prevBal,
+            grandTotal: n.grandTotal, received: n.received, newBalance: n.newBalance
+        };
+    }
+
+    function shareWhatsApp(billObj = null) {
+        let d = billObj || buildCurrentBillSnapshot();
+        let t = `*امین پرویز اینڈ سنز*\n*نیو سبزی منڈی کراچی*\n---------------------------\n`;
+        if (d.billNo) t += `*بل نمبر:* #${d.billNo}\n`;
+        t += `*گاہک:* ${d.customerName}\n*تاریخ:* ${formatDateUrdu(d.date)}\n---------------------------\n`;
+
+        for (let item of d.items) {
+            let details = item.kilo !== "-" ? item.kilo : item.nag;
+            t += `• *${item.name}* -> ${details} × ${fmt(item.rate)} = *${fmt(item.total)} روپے*\n`;
+        }
+        t += `---------------------------\n`;
+        t += `*کل مال کی رقم (آج کا بل):* ${fmt(d.todayNet)} روپے\n`;
+        t += `*پچھلا بقایا:* +${fmt(d.prevBalance)} روپے\n`;
+        t += `*کل واجب الادا:* ${fmt(d.grandTotal)} روپے\n`;
+        t += `*آج کی وصولی:* -${fmt(d.received)} روپے\n`;
+        t += `---------------------------\n`;
+        t += `*نیا باقی بیلنس: ${fmt(d.newBalance)} روپے*\n`;
+
+        let phone = "";
+        let cust = findCustomerByName(d.customerName);
+        if (cust && cust.phone) {
+            let p = cust.phone.replace(/\D/g, "");
+            if (p.startsWith("03")) p = "92" + p.slice(1);
+            if (p.length >= 10) phone = p;
+        }
+        let base = phone ? `https://api.whatsapp.com/send?phone=${phone}&text=` : `https://api.whatsapp.com/send?text=`;
+        window.open(base + encodeURIComponent(t), '_blank');
+    }
+
+    // ==================== CUSTOMERS LIST & KHATA ====================
+    function renderCustomersList() {
+        let q = (document.getElementById("search-cust").value || "").trim().toLowerCase();
+        let container = document.getElementById("customers-list");
+
+        let totalUdhaar = 0;
+        let enriched = db.customers.map(c => {
+            let st = getCustomerStats(c.id);
+            totalUdhaar = round2(totalUdhaar + st.balance);
+            return { ...c, ...st };
+        });
+
+        document.getElementById("stat-total-customers").innerText = db.customers.length;
+        document.getElementById("stat-total-udhaar").innerText = fmt(totalUdhaar);
+
+        let filtered = enriched.filter(c => !q || c.name.toLowerCase().includes(q) || (c.phone && c.phone.includes(q)));
+        filtered.sort((a, b) => b.balance - a.balance);
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="list-card" style="text-align:center; color:#64748b;">کوئی گاہک نہیں ملا۔</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(c => {
+            let balColor = c.balance > 0 ? "#b91c1c" : (c.balance < 0 ? "#15803d" : "#475569");
+            return `<div class="list-card">
+                <div class="list-card-header">
+                    <span>👤 ${escapeHtml(c.name)}</span>
+                    <span style="color:${balColor};">${fmt(c.balance)} روپے</span>
+                </div>
+                <div class="list-card-meta">
+                    ${c.phone ? `📞 ${escapeHtml(c.phone)} | ` : ''}کل بل: ${c.billCount} ${c.lastDate ? `| آخری بل: ${formatDateUrdu(c.lastDate)}` : ''}
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-sm btn-save" onclick="startBillForCustomer('${c.id}')">📝 نیا بل بنائیں</button>
+                    <button class="btn btn-sm btn-add" onclick="openCustomerKhataModal('${c.id}')">📒 پورا کھاتہ</button>
+                    <button class="btn btn-sm btn-wa" onclick="openPaymentModal('${c.id}')">💵 نقد وصولی</button>
+                </div>
+            </div>`;
+        }).join("");
+    }
+
+    function startBillForCustomer(custId) {
+        resetBillForm();
+        switchTab("bill", document.querySelectorAll(".tab-btn")[0]);
+        selectCustomerForBill(custId);
+        document.getElementById("item-name").focus();
+    }
+
+    function openAddCustomerModal(editCustId = null) {
+        let cust = editCustId ? db.customers.find(c => c.id === editCustId) : null;
+        openModal(`
+            <h3 style="margin-top:0; color:#1b5e20;">${cust ? 'گاہک کی معلومات تبدیل کریں' : 'نیا گاہک شامل کریں'}</h3>
+            <div class="form-group"><label>گاہک کا نام:</label><input type="text" id="m-cust-name" value="${cust ? escapeHtml(cust.name) : ''}"></div>
+            <div class="form-group"><label>فون نمبر:</label><input type="tel" id="m-cust-phone" value="${cust ? escapeHtml(cust.phone || '') : ''}"></div>
+            <div class="form-group"><label>ابتدائی پچھلا بقایا:</label><input type="number" id="m-cust-open" value="${cust ? (cust.openingBalance || 0) : 0}"></div>
+            <button class="btn btn-save" onclick="saveCustomerFromModal('${editCustId || ''}')">💾 محفوظ کریں</button>
+        `);
+    }
+
+    function saveCustomerFromModal(editId) {
+        let name = document.getElementById("m-cust-name").value.trim();
+        let phone = document.getElementById("m-cust-phone").value.trim();
+        let openBal = parseFloat(document.getElementById("m-cust-open").value) || 0;
+        if (!name) { alert("نام لکھنا ضروری ہے!"); return; }
+
+        if (editId) {
+            let c = db.customers.find(x => x.id === editId);
+            if (c) {
+                c.name = name; c.phone = phone; c.openingBalance = openBal;
+                db.bills.forEach(b => { if (b.customerId === editId) b.customerName = name; });
+                db.payments.forEach(p => { if (p.customerId === editId) p.customerName = name; });
+            }
+        } else {
+            if (findCustomerByName(name)) { alert("یہ نام پہلے سے موجود ہے!"); return; }
+            db.customers.push({
+                id: "cust_" + Date.now() + "_" + Math.floor(Math.random()*1000),
+                name, phone, openingBalance: openBal, createdAt: new Date().toISOString()
+            });
+        }
+        saveDB(true);
+        closeModal();
+        renderCustomersList();
+    }
+
+    function openPaymentModal(custId) {
+        let cust = db.customers.find(c => c.id === custId);
+        if (!cust) return;
+        let bal = getCustomerBalance(custId);
+        openModal(`
+            <h3 style="margin-top:0; color:#1b5e20;">💵 نقد وصولی: ${escapeHtml(cust.name)}</h3>
+            <p>موجودہ کل بقایا: <strong style="color:#b91c1c;">${fmt(bal)} روپے</strong></p>
+            <div class="form-group"><label>تاریخ:</label><input type="date" id="m-pay-date" value="${todayISO()}"></div>
+            <div class="form-group"><label>وصول شدہ رقم (روپے):</label><input type="number" id="m-pay-amt" placeholder="0"></div>
+            <div class="form-group"><label>تفصیل / نوٹ (اختیاری):</label><input type="text" id="m-pay-note" value="نقد وصولی"></div>
+            <button class="btn btn-save" onclick="saveCustomerPayment('${custId}')">✅ وصولی محفوظ کریں</button>
+        `);
+    }
+
+    function saveCustomerPayment(custId) {
+        let cust = db.customers.find(c => c.id === custId);
+        let date = document.getElementById("m-pay-date").value || todayISO();
+        let amt = parseFloat(document.getElementById("m-pay-amt").value) || 0;
+        let note = document.getElementById("m-pay-note").value.trim() || "نقد وصولی";
+        if (amt <= 0) { alert("صحیح رقم درج کریں!"); return; }
+
+        db.payments.push({
+            id: "pay_" + Date.now() + "_" + Math.floor(Math.random()*1000),
+            customerId: custId, customerName: cust.name, date, timestamp: new Date().toISOString(), amount: amt, note
+        });
+        saveDB(true);
+        closeModal();
+        renderCustomersList();
+        if (selectedCustomerId === custId) onCustomerNameInput();
+        alert(`${cust.name} کی ${fmt(amt)} روپے وصولی کھاتہ میں درج ہو گئی!`);
+    }
+
+    function openCustomerKhataModal(custId) {
+        let cust = db.customers.find(c => c.id === custId);
+        if (!cust) return;
+        let bal = getCustomerBalance(custId);
+
+        let entries = [];
+        db.bills.filter(b => b.customerId === custId).forEach(b => entries.push({ type: "bill", sortKey: b.date + "_" + (b.timestamp || ""), data: b }));
+        db.payments.filter(p => p.customerId === custId).forEach(p => entries.push({ type: "payment", sortKey: p.date + "_" + (p.timestamp || ""), data: p }));
+        entries.sort((a, b) => b.sortKey.localeCompare(a.sortKey));
+
+        let rowsHtml = entries.map(e => {
+            if (e.type === "bill") {
+                let b = e.data;
+                return `<div class="list-card" style="border-right:4px solid #0284c7;">
+                    <div class="list-card-header">
+                        <span>🧾 بل #${b.billNo} (${formatDateUrdu(b.date)})</span>
+                        <span>آج کا بل: ${fmt(b.todayNet)}</span>
+                    </div>
+                    <div class="list-card-meta">
+                        آئٹمز: ${b.items.length} | وصولی: <strong style="color:#15803d">${fmt(b.received)}</strong> | بل کا بقایا: <strong style="color:#b91c1c">${fmt(b.newBalance)}</strong>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-sm btn-add" onclick="openBillDetailModal('${b.id}')">تفصیل دیکھیں</button>
+                        <button class="btn btn-sm btn-wa" onclick="shareBillById('${b.id}')">WhatsApp</button>
+                    </div>
+                </div>`;
+            } else {
+                let p = e.data;
+                return `<div class="list-card" style="border-right:4px solid #16a34a; background:#f0fdf4;">
+                    <div class="list-card-header">
+                        <span>💵 ${escapeHtml(p.note)} (${formatDateUrdu(p.date)})</span>
+                        <span style="color:#15803d;">-${fmt(p.amount)} روپے</span>
+                    </div>
+                    <button class="btn btn-sm btn-danger" onclick="deletePayment('${p.id}', '${custId}')">حذف کریں</button>
+                </div>`;
+            }
+        }).join("");
+
+        openModal(`
+            <h3 style="margin-top:0; color:#1b5e20;">📒 گاہک کھاتہ: ${escapeHtml(cust.name)}</h3>
+            <div class="total-box" style="margin-top:0; margin-bottom:10px;">
+                <div class="total-row"><span>فون:</span><span>${escapeHtml(cust.phone || 'درج نہیں')}</span></div>
+                <div class="total-row"><span>ابتدائی بقایا:</span><span>${fmt(cust.openingBalance || 0)} روپے</span></div>
+                <div class="total-row final"><span>موجودہ ٹوٹل بقایا:</span><span style="color:#b91c1c;">${fmt(bal)} روپے</span></div>
+            </div>
+            <div class="card-actions" style="margin-bottom:12px;">
+                <button class="btn btn-sm btn-save" onclick="closeModal(); startBillForCustomer('${custId}')">📝 نیا بل</button>
+                <button class="btn btn-sm btn-wa" onclick="openPaymentModal('${custId}')">💵 نقد وصولی</button>
+                <button class="btn btn-sm btn-secondary" onclick="openAddCustomerModal('${custId}')">✏️ گاہک ترمیم</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteCustomer('${custId}')">🗑 حذف</button>
+            </div>
+            <div class="section-title">لین دین کا ریکارڈ</div>
+            ${rowsHtml || '<p style="color:#64748b; text-align:center;">ابھی تک کوئی بل یا وصولی درج نہیں ہے۔</p>'}
+        `);
+    }
+
+    function deletePayment(payId, custId) {
+        if (!confirm("کیا آپ واقعی یہ وصولی حذف کرنا چاہتے ہیں؟")) return;
+        db.payments = db.payments.filter(p => p.id !== payId);
+        saveDB(true);
+        openCustomerKhataModal(custId);
+        renderCustomersList();
+    }
+
+    function deleteCustomer(custId) {
+        if (!confirm("خبردار! گاہک حذف کرنے سے اس کے تمام بل اور وصولیاں بھی حذف ہو جائیں گی۔ کیا آپ کو یقین ہے؟")) return;
+        db.customers = db.customers.filter(c => c.id !== custId);
+        db.bills = db.bills.filter(b => b.customerId !== custId);
+        db.payments = db.payments.filter(p => p.customerId !== custId);
+        saveDB(true);
+        closeModal();
+        renderCustomersList();
+    }
+
+    // ==================== SAVED BILLS ====================
+    function renderBillsList() {
+        let q = (document.getElementById("search-bills").value || "").trim().toLowerCase();
+        let fDate = document.getElementById("filter-bill-date").value;
+        let container = document.getElementById("bills-list");
+
+        let today = todayISO();
+        let todaySales = db.bills.filter(b => b.date === today).reduce((sum, b) => sum + Number(b.todayNet || 0), 0);
+        document.getElementById("stat-total-bills").innerText = db.bills.length;
+        document.getElementById("stat-today-sales").innerText = fmt(todaySales);
+
+        let list = [...db.bills].reverse().filter(b => {
+            let matchQ = !q || b.customerName.toLowerCase().includes(q) || String(b.billNo).includes(q);
+            let matchD = !fDate || b.date === fDate;
+            return matchQ && matchD;
+        });
+
+        if (list.length === 0) {
+            container.innerHTML = `<div class="list-card" style="text-align:center; color:#64748b;">کوئی بل نہیں ملا۔</div>`;
+            return;
+        }
+
+        container.innerHTML = list.slice(0, 100).map(b => `
+            <div class="list-card">
+                <div class="list-card-header">
+                    <span>🧾 بل #${b.billNo} — ${escapeHtml(b.customerName)}</span>
+                    <span style="color:#1b5e20;">${fmt(b.todayNet)} روپے</span>
+                </div>
+                <div class="list-card-meta">
+                    📅 ${formatDateUrdu(b.date)} | آئٹمز: ${b.items.length} | وصولی: ${fmt(b.received)} | باقی: <strong style="color:#b91c1c">${fmt(b.newBalance)}</strong>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-sm btn-add" onclick="openBillDetailModal('${b.id}')">👁 دیکھیں</button>
+                    <button class="btn btn-sm btn-img" onclick="downloadBillById('${b.id}')">🖼️ تصویر</button>
+                    <button class="btn btn-sm btn-wa" onclick="shareBillById('${b.id}')">📊 WhatsApp</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteBillById('${b.id}')">🗑</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function openBillDetailModal(billId) {
+        let b = db.bills.find(x => x.id === billId);
+        if (!b) return;
+        let itemsRows = b.items.length ? b.items.map(it => `
+            <tr>
+                <td style="text-align:right">${escapeHtml(it.name)}</td>
+                <td>${fmt(it.rate)}</td>
+                <td>${escapeHtml(it.kilo)}</td>
+                <td>${escapeHtml(it.nag)}</td>
+                <td><strong>${fmt(it.total)}</strong></td>
+            </tr>
+        `).join("") : `<tr><td colspan="5">صرف کھاتہ / نقد انٹری</td></tr>`;
+
+        openModal(`
+            <h3 style="margin-top:0; color:#1b5e20;">🧾 بل #${b.billNo} — ${escapeHtml(b.customerName)}</h3>
+            <p style="font-size:13px; color:#475569; margin:4px 0;">تاریخ: ${formatDateUrdu(b.date)}</p>
+            <table>
+                <thead><tr><th style="text-align:right">آئٹم</th><th>ریٹ</th><th>وزن</th><th>نَگ</th><th>رقم</th></tr></thead>
+                <tbody>${itemsRows}</tbody>
+            </table>
+            <div class="total-box">
+                <div class="total-row"><span>کل مال (آج کا بل):</span><span>${fmt(b.todayNet)} روپے</span></div>
+                <div class="total-row"><span>پچھلا بقایا:</span><span>+${fmt(b.prevBalance)} روپے</span></div>
+                <div class="total-row"><span>کل واجب الادا:</span><span>${fmt(b.grandTotal)} روپے</span></div>
+                <div class="total-row" style="color:#15803d;"><span>وصولی:</span><span>-${fmt(b.received)} روپے</span></div>
+                <div class="total-row final"><span>بل کا باقی بیلنس:</span><span style="color:#b91c1c;">${fmt(b.newBalance)} روپے</span></div>
+            </div>
+            <div class="grid-2" style="margin-top:8px;">
+                <button class="btn btn-img" onclick="downloadBillById('${b.id}')">🖼️ تصویر ڈاؤن لوڈ</button>
+                <button class="btn btn-wa" onclick="shareBillById('${b.id}')">📊 WhatsApp بھیجیں</button>
+            </div>
+        `);
+    }
+
+    function downloadBillById(billId) { let b = db.bills.find(x => x.id === billId); if (b) generateImage(b); }
+    function shareBillById(billId) { let b = db.bills.find(x => x.id === billId); if (b) shareWhatsApp(b); }
+
+    function deleteBillById(billId) {
+        if (!confirm("کیا آپ واقعی یہ بل حذف کرنا چاہتے ہیں؟ گاہک کا کھاتہ خودکار اپڈیٹ ہو جائے گا۔")) return;
+        db.bills = db.bills.filter(b => b.id !== billId);
+        if (currentSavedBillId === billId) resetBillForm();
+        saveDB(true);
+        renderBillsList();
+    }
+
+    // ==================== BACKUP, SMART MERGE & AUTO CLOUD SYNC ====================
+    function renderBackupStats() {
+        document.getElementById("bk-cust-count").innerText = db.customers.length;
+        document.getElementById("bk-bill-count").innerText = db.bills.length;
+        document.getElementById("bk-last-file").innerText = db.settings.lastFileBackup || "کبھی نہیں";
+        document.getElementById("bk-last-cloud").innerText = db.settings.lastCloudBackup || "کبھی نہیں";
+        let pendingEl = document.getElementById("bk-pending-sync");
+        if (!db.settings.cloudUrl) {
+            pendingEl.innerText = "کلاؤڈ URL درج نہیں";
+            pendingEl.style.color = "#64748b";
+        } else if (db.settings.pendingCloudSync) {
+            pendingEl.innerText = "اپ لوڈ کا منتظر (انٹرنیٹ پر خود ہوگا) ⏳";
+            pendingEl.style.color = "#ea580c";
+        } else {
+            pendingEl.innerText = "مکمل سنک ✓";
+            pendingEl.style.color = "#15803d";
+        }
+    }
+
+    function loadCloudSettingsUI() {
+        document.getElementById("cloud-type").value = db.settings.cloudType || "apps_script";
+        document.getElementById("cloud-url").value = db.settings.cloudUrl || "";
+        document.getElementById("auto-cloud-sync").checked = db.settings.autoCloudSync !== false;
+    }
+
+    function saveCloudSettings() {
+        db.settings.cloudType = document.getElementById("cloud-type").value;
+        db.settings.cloudUrl = document.getElementById("cloud-url").value.trim();
+        db.settings.autoCloudSync = document.getElementById("auto-cloud-sync").checked;
+        saveDB(false);
+        updateOnlineStatus();
+        renderBackupStats();
+    }
+
+    function exportBackupFile() {
+        db.settings.lastFileBackup = new Date().toLocaleString("en-GB");
+        saveDB(false);
+        renderBackupStats();
+        let blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+        let url = URL.createObjectURL(blob);
+        let a = document.createElement("a");
+        a.href = url;
+        a.download = `AminParvez_Backup_${todayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    async function shareBackupFile() {
+        db.settings.lastFileBackup = new Date().toLocaleString("en-GB");
+        saveDB(false);
+        renderBackupStats();
+        let file = new File([JSON.stringify(db, null, 2)], `AminParvez_Backup_${todayISO()}.json`, { type: "application/json" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({
+                    title: "امین پرویز اینڈ سنز - بلنگ بیک اپ",
+                    text: `تاریخ ${todayISO()} کا مکمل کھاتہ اور بل بیک اپ`,
+                    files: [file]
+                });
+                return;
+            } catch (err) { if (err.name === "AbortError") return; }
+        }
+        alert("آپ کے براؤزر میں ڈائریکٹ شیئر دستیاب نہیں، فائل ڈاؤن لوڈ کی جا رہی ہے۔");
+        exportBackupFile();
+    }
+
+    function importBackupFile(event) {
+        let file = event.target.files[0];
+        if (!file) return;
+        let reader = new FileReader();
+        reader.onload = (e) => {
+            try { showRestoreChoiceModal(JSON.parse(e.target.result)); }
+            catch (err) { alert("فائل خراب ہے یا درست JSON بیک اپ نہیں ہے!"); }
+            event.target.value = "";
+        };
+        reader.readAsText(file);
+    }
+
+    function showRestoreChoiceModal(imported) {
+        if (!imported || !Array.isArray(imported.customers) || !Array.isArray(imported.bills)) {
+            alert("یہ درست بیک اپ ڈیٹا نہیں ہے!");
+            return;
+        }
+        window._pendingRestoreData = imported;
+        openModal(`
+            <h3 style="margin-top:0; color:#1b5e20;">♻️ بیک اپ واپس لوڈ کریں</h3>
+            <p>بیک اپ میں <strong>${imported.customers.length} گاہک</strong> اور <strong>${imported.bills.length} بل</strong> موجود ہیں۔</p>
+            <p style="font-size:13px; color:#475569;">آپ کیا کرنا چاہتے ہیں؟</p>
+            <button class="btn btn-save" onclick="executeRestore('merge')">🔗 دونوں ڈیٹا آپس میں ملائیں (Merge - محفوظ ترین)</button>
+            <button class="btn btn-danger" onclick="executeRestore('replace')">🔄 پرانا ڈیٹا ہٹا کر صرف یہ بیک اپ لگائیں</button>
+        `);
+    }
+
+    function executeRestore(mode) {
+        let imp = window._pendingRestoreData;
+        if (!imp) return;
+
+        if (mode === "replace") {
+            db = normalizeDB(imp);
+        } else {
+            // Smart Merge: keep all unique customers, bills, payments from both!
+            let custMap = new Map(db.customers.map(c => [c.id, c]));
+            for (let c of (imp.customers || [])) {
+                if (!custMap.has(c.id)) {
+                    let byName = db.customers.find(x => x.name.trim().toLowerCase() === c.name.trim().toLowerCase());
+                    if (!byName) custMap.set(c.id, c);
+                }
+            }
+            db.customers = Array.from(custMap.values());
+
+            let billMap = new Map(db.bills.map(b => [b.id, b]));
+            for (let b of (imp.bills || [])) {
+                if (!billMap.has(b.id)) billMap.set(b.id, b);
+            }
+            db.bills = Array.from(billMap.values());
+
+            let payMap = new Map(db.payments.map(p => [p.id, p]));
+            for (let p of (imp.payments || [])) {
+                if (!payMap.has(p.id)) payMap.set(p.id, p);
+            }
+            db.payments = Array.from(payMap.values());
+
+            db.nextBillNo = Math.max(db.nextBillNo || 1001, imp.nextBillNo || 1001);
+            db.customItems = Array.from(new Set([...(db.customItems || []), ...(imp.customItems || [])]));
+        }
+
+        saveDB(false);
+        refreshItemDatalist();
+        loadCloudSettingsUI();
+        renderBackupStats();
+        closeModal();
+        alert("✅ تمام ڈیٹا کامیابی سے محفوظ ہو گیا ہے!");
+    }
+
+    async function uploadToCloud(isAuto = false) {
+        let url = (db.settings.cloudUrl || "").trim();
+        let type = db.settings.cloudType;
+        let msg = document.getElementById("cloud-msg");
+
+        if (!url) { if (!isAuto) alert("پہلے آن لائن Cloud URL درج کریں!"); return; }
+        if (!navigator.onLine) { if (!isAuto) alert("آن لائن بیک اپ کے لیے انٹرنیٹ آن ہونا ضروری ہے!"); return; }
+
+        if (!isAuto) { msg.style.color = "#0284c7"; msg.innerText = "⏳ آن لائن بیک اپ اپ لوڈ ہو رہا ہے..."; }
+        else { updateOnlineStatus("⏳ آٹو بیک اپ اپ لوڈ ہو رہا ہے..."); }
+
+        try {
+            let targetUrl = url, method = "POST", headers = { "Content-Type": "text/plain" };
+            if (type === "firebase") {
+                targetUrl = url.replace(/\/$/, "") + "/amin_parvez_backup.json";
+                method = "PUT";
+                headers = { "Content-Type": "application/json" };
+            }
+
+            db.settings.lastCloudBackup = new Date().toLocaleString("en-GB");
+            db.settings.pendingCloudSync = false;
+            saveDB(false);
+
+            let res = await fetch(targetUrl, { method, headers, body: JSON.stringify(db) });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+
+            renderBackupStats();
+            updateOnlineStatus("آن لائن آٹو بیک اپ مکمل ✓");
+            if (!isAuto) { msg.style.color = "#15803d"; msg.innerText = "✅ آن لائن بیک اپ کامیابی سے محفوظ ہو گیا!"; }
+        } catch (err) {
+            db.settings.pendingCloudSync = true;
+            saveDB(false);
+            renderBackupStats();
+            updateOnlineStatus();
+            if (!isAuto) { msg.style.color = "#b91c1c"; msg.innerText = "❌ بیک اپ اپ لوڈ نہ ہو سکا: URL اور انٹرنیٹ چیک کریں۔"; }
+        }
+    }
+
+    async function restoreFromCloud() {
+        let url = (db.settings.cloudUrl || "").trim();
+        let type = db.settings.cloudType;
+        let msg = document.getElementById("cloud-msg");
+        if (!url) { alert("پہلے آن لائن Cloud URL درج کریں!"); return; }
+        if (!navigator.onLine) { alert("آن لائن سے ڈیٹا لانے کے لیے انٹرنیٹ آن ہونا ضروری ہے!"); return; }
+
+        msg.style.color = "#0284c7"; msg.innerText = "⏳ آن لائن سے بیک اپ چیک کیا جا رہا ہے...";
+        try {
+            let targetUrl = type === "firebase" ? url.replace(/\/$/, "") + "/amin_parvez_backup.json" : url;
+            let res = await fetch(targetUrl);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            let data = await res.json();
+            msg.innerText = "";
+            showRestoreChoiceModal(data);
+        } catch (err) {
+            msg.style.color = "#b91c1c"; msg.innerText = "❌ آن لائن سے ڈیٹا حاصل نہ ہو سکا۔";
+        }
+    }
+
+    function openModal(html) {
+        document.getElementById("modal-body").innerHTML = html;
+        document.getElementById("app-modal").style.display = "flex";
+    }
+    function closeModal() { document.getElementById("app-modal").style.display = "none"; }
+</script>
+</body>
+</html>
